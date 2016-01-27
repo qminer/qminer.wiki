@@ -20,4 +20,14 @@ Publish osx-binaries:
 4. `git merge master -m "[publish binary]"`
 5. `git push origin osx-binaries:osx-binaries`
 
+Publish all linux and windows binaries:
+
+1. `git config --global merge.ours.driver true`
+2. Create local clone of qminer/qminer: `git clone git@github.com:qminer/qminer.git qminer_ci`
+3. CD to `qminer_ci` and `git checkout -b ci_matrix origin/ci_matrix`
+4. `git merge master -m "[publish binary]"`
+5. `git push origin ci_matrix:ci_matrix`
+
 The osx-binaries branch should never be edited (except for .travis.yml if necessary) and one should never merge from osx-binaries to master. Only merge changes from master to osx-binaries so that the osx binaries are built by travis and published to amazon s3. Two files are always ignored (see .gitattributes): .travis.yml and appveyor.yml.
+
+The same goes for the ci_matrix branch - never edit, except for .travis.yml and appveyor if necessary.
