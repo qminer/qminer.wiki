@@ -31,17 +31,26 @@ Example:
 
 QMiner support the following field types:
 
+- `byte` -- 8bit unsigned integer
 - `int` -- integer
+- `int16` -- 16-bit integer
+- `int64` -- 64-bit integer
 - `int_v` -- vector of integers
+- `uint16` -- 16bit unsigned integer
+- `uint` -- 32bit unsigned integer
 - `uint64` -- 64bit unsigned integer (format used for record IDs)
 - `string` -- string
 - `string_v` -- vector of strings
 - `bool` -- boolean
 - `float` -- double precision floating point number
+- `sfloat` -- single precision floating point number
 - `float_pair` -- a pair of floats, useful for storing geo coordinates
 - `float_v` -- vector of floats
 - `datetime` -- date and time format, stored in a form of milliseconds since 1600
 - `num_sp_v` -- sparse vector (same format as used by QMiner JavaScript linear algebra library)
+- `bow_sp_v` -- bag-of-words sparse vector
+- `blob` -- binary buffer
+- `json` -- arbitrary simple javascript object - stored by serializing it to `JSON`
 
 There are several other parameters for fields:
 
