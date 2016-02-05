@@ -12,6 +12,12 @@ Publishing a new release
 10. Publish to NPM: `npm publish`
 11. Send email to qminer mailing list
 
+Update documentation:
+
+1. `npm install`
+2. get old version of node_modules/jsdoc-baseline
+3. `cd tools; ./genNodeDoc.sh`
+
 Publish osx-binaries:
 
 1. `git config --global merge.ours.driver true`
