@@ -6,6 +6,7 @@ Publishing a new release
 4. Update version: `npm version [major|minor|patch] -m "New release: %s"`
 5. Push local clone to qminer/qminer
 6. Create new release on GitHub
+7. Update CI branch (instructions below)
 7. Update os-x branch (instructions below)
 8. Build and publish ARMv7 (manual)
 9. Wait for 20 minutes so binaries for new version are created
