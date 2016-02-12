@@ -2,7 +2,7 @@ Publishing a new release
 
 1. Change log (on GitHub)
 2. Create local clone of qminer/qminer: `git clone git@github.com:qminer/qminer.git qminer_master`
-3. Update documentation: `npm install`, `cd tools; ./genNodeDoc.sh` and commit new docs.
+3. Update documentation: `npm install; cd tools; ./genNodeDoc.sh` and commit new docs.
 4. Update version: `npm version [major|minor|patch] -m "New release: %s"`
 5. Push local clone to qminer/qminer
 6. Create new release on GitHub
@@ -11,12 +11,6 @@ Publishing a new release
 9. Wait for 20 minutes so binaries for new version are created
 10. Publish to NPM: `npm publish`
 11. Send email to qminer mailing list
-
-Update documentation:
-
-1. `npm install`
-2. get old version of node_modules/jsdoc-baseline
-3. `cd tools; ./genNodeDoc.sh`
 
 Publish osx-binaries:
 
