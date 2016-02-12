@@ -3,7 +3,7 @@ Publishing a new release
 1. Change log (on GitHub)
 2. Create local clone of qminer/qminer: `git clone git@github.com:qminer/qminer.git qminer_master`
 3. Update documentation.
-4. Update version: `npm version [major|minor|patch] -m "New release: %s [publish binary]"`
+4. Update version: `npm version [major|minor|patch] -m "New release: %s"`
 5. Push local clone to qminer/qminer
 6. Create new release on GitHub
 7. Update os-x branch (instructions below)
