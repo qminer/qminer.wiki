@@ -2,7 +2,8 @@ Publishing a new release
 
 1. Change log (on GitHub)
 2. Create local clone of qminer/qminer: `git clone git@github.com:qminer/qminer.git qminer_master`
-3. Update documentation: `npm install; cd tools; ./genNodeDoc.sh` and commit new docs.
+3. Update documentation: `cd qminer_master; npm install; cd tools; ./genNodeDoc.sh`
+4. Check for potential new doc files: `git status` and commit new docs: `git commit -a -m "Documentation update"`
 4. Update version: `npm version [major|minor|patch] -m "New release: %s"`
 5. Push local clone to qminer/qminer
 6. Create new release on GitHub
