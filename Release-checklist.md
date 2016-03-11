@@ -18,7 +18,7 @@ Publish osx-binaries:
 
 1. `git config --global merge.ours.driver true`
 2. Create local clone of qminer/qminer: `git clone git@github.com:qminer/qminer.git qminer_osx`
-3. CD to `qminer_osx` and `git checkout -b osx-binaries origin/osx-binaries`
+3. Update: `cd qminer_osx; git checkout -b osx-binaries origin/osx-binaries`
 4. `git merge master -m "[publish binary]"`
 5. `git push origin osx-binaries:osx-binaries`
 
@@ -26,7 +26,7 @@ Publish all linux and windows binaries:
 
 1. `git config --global merge.ours.driver true`
 2. Create local clone of qminer/qminer: `git clone git@github.com:qminer/qminer.git qminer_ci`
-3. CD to `qminer_ci` and `git checkout -b ci_matrix origin/ci_matrix`
+3. Update: `cd qminer_ci; git checkout -b ci_matrix origin/ci_matrix`
 4. `git merge master -m "[publish binary]"`
 5. `git push origin ci_matrix:ci_matrix`
 
