@@ -21,7 +21,5 @@ Node.js version 5.x, 4.x or 0.12.x.
 
 ### Run unit tests (from qminer root folder)
 
-	npm install -g mocha
-	cd test\nodejs
-	mocha *.js --timeout 30000
+	npm test
 
