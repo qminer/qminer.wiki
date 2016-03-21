@@ -11,12 +11,8 @@ Python v2.7.3 is recommended. It was also tested on python 2.6. It doesn't work 
 
 	sudo apt-get install python2.7
 
-node.js v0.12.x	
+Node.js version 5.x, 4.x or 0.12.x.
 
-	git clone --branch 'v0.12.7-release' https://github.com/nodejs/node.git
-	cd node
-	./configure
-	sudo make install
 
 ### Build
 
