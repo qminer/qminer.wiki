@@ -2,25 +2,11 @@ These instructions are for compiling, unit testing and debugging the C++ based n
 
 ### Prerequisites
 
- - node.js **v0.12** [x64](https://nodejs.org/download/release/v0.12.7/x64/node-v0.12.7-x64.msi) or [x86](https://nodejs.org/download/release/v0.12.7/node-v0.12.7-x86.msi)
- - check the Windows requirements listed at: https://github.com/nodejs/node-gyp (you will need at least Python 2.7.3, Visual Studio 2013 (Express works fine), refer to the link for other possible requirements and troubleshooting)
- - git
+- Python v2.7.3 is recommended. It was also tested on python 2.6.
 
-### Check prerequisites
+- [Visual C++ Redistributable Packages for Visual Studio 2013](https://www.microsoft.com/en-us/download/details.aspx?id=40784) download **vcredist_x64.exe** for node.js x64 or **vcredist_x86.exe** for node.js x86.
 
-Check if your prerequisites are met. Open a command line and execute the following commands:
-
-	python --version
-
-The output should be something like: `Python 2.7.3`. If it fails, try reinstalling python and restarting.
-
-	node --version
-	
-The output should look like: `v0.12.7` (or any version v0.12.x). If it fails, try reinstalling node and restarting.
-	
-	npm --version
-	
-The output should be similar or higher: `2.5.1`. If it fails, try reinstalling node and restarting.	
+- Node.js version 5.x, 4.x or 0.12.x.
 
 ### Build
 
@@ -33,11 +19,11 @@ After the first build you can open the Visual Studio solution file **qminer\buil
 
 ### Run unit tests (from qminer root folder)
 
-	npm install -g mocha
-	cd test\nodejs
-	mocha --timeout 30000 *.js
+	npm test
 
-### Debug C++ code executed when running scripts
+### Debug C++ code 
+
+Instructions tested on node 0.12.7. For other versions of node change the version accordingly in the instructions below.
 
 Let's say our working directory is "C:\code". 
  - Download [https://nodejs.org/download/release/v0.12.7/node-v0.12.7.tar.gz]
