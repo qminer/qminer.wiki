@@ -11,7 +11,7 @@ Publishing a new release
 7. Update os-x branch (instructions below)
 8. Build and publish ARMv7 (manual)
 9. Wait for 20 minutes so binaries for new version are created
-10. Publish to NPM: `npm publish` (check that pre-gyp finished: `node-qminer-binary`)
+10. Publish to NPM: `npm publish` (check that pre-gyp finished: `aws s3 ls node-qminer-binary`)
 11. Send email to qminer mailing list
 
 Publish osx-binaries:
