@@ -1,4 +1,4 @@
-#WINDOWS
+## WINDOWS
 
 compiling OPENBLAS not recommended
 http://sourceforge.net/projects/openblas/files/v0.2.14/
@@ -16,36 +16,38 @@ call node-gyp build
 call node -e "var la = require('./index.js').la;var A = new la.Matrix({ rows: 1000, cols: 1000, random: true });var B = new la.Matrix({ rows: 1000, cols: 1000, random: true });console.time('Multiply'); var C = A.multiply(B); console.timeEnd('Multiply');"
 
 
-#OLD INSTRUCTIONS (COVERS LINUX)
+## OLD INSTRUCTIONS (COVERS LINUX)
 
 export PATH=$PATH:/usr/local/bin
-#OPENBLAS
+##OPENBLAS
 
-#LINUX (compile OPENBLAS from source, INTERFACE64=1 for ilp64 interface and 64 bit indexing, glib then needs -DINDEX_64=INDEX_64 macro)
+###LINUX (compile OPENBLAS from source, INTERFACE64=1 for ilp64 interface and 64 bit indexing, glib then needs -DINDEX_64=INDEX_64 macro)
 node-gyp configure --nodedir=D:/Code/node-0.12.0 -- -DLIN_ALG_BLAS=BLAS -DLIN_ALG_LAPACKE=LAPACKE -DLIN_ALG_INCLUDE=/home/muhica/Code/OpenBlas/include/ -DLIN_ALG_LIB=/home/muhica/Code/OpenBlas/lib/libopenblas.a
 
-#WINDOWS
+###WINDOWS
 node-gyp configure --nodedir=D:/Code/node-0.12.0 -- -DLIN_ALG_BLAS=BLAS -DLIN_ALG_LAPACKE=LAPACKE -DLIN_ALG_INCLUDE=D:/OpenBLAS-v0.2.14-Win64-int32/include -DLIN_ALG_LIB=D:/OpenBLAS-v0.2.14-Win64-int32/lib/libopenblas.dll.a
 
-#LAPACKE
-#no cblas interface, compile it yourself, hard!
-#WINDOWS
+###LAPACKE
+
+no cblas interface, compile it yourself, hard!
+
+###WINDOWS
 node-gyp configure --nodedir=D:/Code/node-0.12.0 -- -DLIN_ALG_BLAS=BLAS -DLIN_ALG_LAPACKE=LAPACKE -DLIN_ALG_INCLUDE=D:/LAPACKE -DLIN_ALG_LIB="D:/LAPACKE/Build/lib/Release/lapacke.lib; D:/LAPACKE/Build/lib/Release/lapack.lib; D:/LAPACKE/Build/lib/Release/cblas.lib; D:/LAPACKE/Build/lib/Release/blas.lib"
 
-#LINUX
+###LINUX
 node-gyp configure -- -DLIN_ALG_BLAS=BLAS -DLIN_ALG_LAPACKE=LAPACKE -DLIN_ALG_LIB=-llapacke
 
-#INTEL_MKL
+###INTEL_MKL
 
-#WINDOWS
+###WINDOWS
 node-gyp configure --nodedir=D:/Code/node-0.12.0 -- -DLIN_ALG_BLAS=BLAS -DLIN_ALG_LAPACKE=LAPACKE -DLIN_ALG_INCLUDE="C:/Program Files (x86)/Intel/Composer XE 2015/mkl/include" -DINTEL=INTEL -DLIN_ALG_LIB="""C:/Program Files (x86)/Intel/Composer XE 2015/mkl/lib/intel64/mkl_intel_lp64.lib""; ""C:/Program Files (x86)/Intel/Composer XE 2015/mkl/lib/intel64/mkl_core.lib""; ""C:/Program Files (x86)/Intel/Composer XE 2015/mkl/lib/intel64/mkl_intel_thread.lib""; ""C:/Program Files (x86)/Intel/Composer XE 2015/compiler/lib/intel64/libiomp5md.lib"";"
 
-#LINUX
+###LINUX
 node-gyp configure -- -DLIN_ALG_BLAS=BLAS -DLIN_ALG_LAPACKE=LAPACKE -DLIN_ALG_LIB="-Wl,--start-group /opt/intel/mkl/lib/intel64/libmkl_intel_lp64.a /opt/intel/mkl/lib/intel64/libmkl_core.a /opt/intel/mkl/lib/intel64/libmkl_gnu_thread.a -Wl,--end-group -ldl -lpthread -lm"
 
-#INSTALL
+###INSTALL
 npm install qminer --nodedir="C:\code\node-0.12.0"
-#Random rambling
+###Random rambling
 D:/OpenBLAS-v0.2.14-Win64-int64/lib/libopenblas.dll.a
 -DINDEX_64=INDEX_64
 
