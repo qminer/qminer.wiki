@@ -15,3 +15,55 @@
 - **Delete** - caller must provide pointer that identifies the data to be deleted. Storage layer then frees up the space in the page that was taken up by the content. It doesn't however delete the internal bookkeeping structure - subsequent calls to access the deleted data will fail. This may change in the future as the structure may be reused.
 
 ## How is data stored inside one page?
+
+All pages are of the same length. The layout of the data inside of them is as follows:
+
+| Status flags | Indexing array |Free space | Used space|
+|---|-------------|--------|--------|
+
+The order of the items in the "Indexing array" is not the same as the order of the data in the "Used space" region. This can occur after frequent data updates that change BLOB lengths.
+
+### Empty page
+
+Initially, the page is empty, so "Indexing array" and "Used space" have length 0.
+
+### Insert
+
+When new record is entered, a new record is inserted at the end of "Indexing array" and the data is inserted at the end of "Free space" region. Offset of the data from the beginning of the page is then stored into item's indexing-array record.
+
+Subsequent records are processed the same way, so "Free space" region is shrinking from both ends.
+
+Also, since content of the page changed, the dirty flag is set.
+
+### Delete
+
+Let's say we want to delete an item X, which is stored in the middle of the "Used section":
+
+| Status flags | Indexing array |Free space | Used space A | Used space X | Used space B |
+|---|-------------|--------|--------|-----|-----|
+
+The system deletes the item by moving "Used space A"  in order to increase the free space without fragmentation. Offsets in "Indexing array" section are updated to reflect the moved data. 
+
+| Status flags | Indexing array |Free space (enlarged) | Used space A | Used space B |
+|---|-------------|--------|--------|-----|
+
+Length of the deleted item is set to 0, but it's record is not removed - it remains in the array and might be re-used (not implemented yet).
+
+Also, since content of the page changed, the dirty flag is set.
+
+### Update
+
+Update step tries the following:
+
+- If new data length exactly matches the old one - we are super-lucky and we just overwrite existing data.
+- If new data would still fit into the page (if there is enough space left)
+    - The old data is first deleted, freeing up more space
+    - The new data is stored into "Free space" region, while the existing indexing record is re-used.
+- Otherwise:
+    - The old data is deleted from current page
+    - The new data is stored to another page
+
+### Accessing the data
+
+When caller wants to retrieve the data, it provides storage pointer, which contains item index. This is an index into "Indexing array", where an offset of the data is stored. Using this offset the storage creates read-only access object to raw data, thus skipping costly memory allocation and copying when only read-only access is needed.
+
