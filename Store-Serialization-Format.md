@@ -98,3 +98,23 @@ Alternatively, the following record:
 	3. contains byte(4) + 'a'+'b'+'c'+'\0' = 1 + 4 = 5 bytes
 
 **Total record length = 1 + 17 + 12 + 14 = 44 bytes**
+
+## TOAST
+
+Stands for "**T**he **O**versize **A**ttribute **S**torage **T**echnique" and is used when single field becomes too big for storage implementation to handle it.
+
+It means that field value is stored somewhere else, with only a pointer to that location stored in the main record.
+
+When data is stored:
+
+- Original content (say 500kB string) is split into single manageable chunks (e.g. 2kB).
+- Each chunk is stored in a separate location.
+- Location of chunks are push into an array (`TVec` structure)
+- Now this structure is serialized and stored into storage.
+- The resulting single location is returned to serializator and is stored inside the main record.
+
+When data is retrieved:
+
+- Get data from the location that is stored inside main record.
+- Deserialize it into an array of storage locations.
+- For each element (child storage location) of the array fetch the content from the storage and concatenate it into the result
