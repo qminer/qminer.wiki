@@ -11,11 +11,11 @@ Data for each record is stored inside `TMem` structure, which in turn is stored 
 Shared definition
 ----------------
 
-Each store has its own serializator (`TOgGenericStoreSerializator`) - object that contains serialization instructions like field definitions (name, type, nullable flag, etc.) - `TOgGenericStoreFieldDesc`. 
+Each store has its own serializator (`TRecSerializator`) - object that contains serialization instructions like field definitions (name, type, nullable flag, etc.) - `TRecSerializator::TFieldSerialDesc`. 
 
-Serializator's main feature is saving and retrieving data to and from `TMem` structure that represents the record.
+Serializator's main feature is saving and retrieving data to and from `TMem` structure that represents the record (it basically is wrapped buffer of memory).
 
-Base class `TOgField` already contains a lot of information about a field, but we need to store additional (specific) data in a specialized structure that is stored inside this shared definition. This additional data contains:
+Base class `TFieldDesc` already contains a lot of information about a field, but we need to store additional (specific) data in a specialized structure that is stored inside this shared definition. This additional data contains:
 
 - location (byte-offset) and bitmask for checking null bits
 - fixed-length/variable-length flag (determines in which part is the field stored - see below)
