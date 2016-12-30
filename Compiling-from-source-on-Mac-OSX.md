@@ -8,7 +8,7 @@ Python v2.7.3 is recommended. The latest version of Mac OS X, El Capitan, comes 
 
 	brew install python
 
-Node.js version 5.x, 4.x or 0.12.x.
+Node.js version 7.x, 6.x, 5.x, 4.x or 0.12.x.
 
 ### Build
 
