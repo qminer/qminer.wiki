@@ -6,7 +6,7 @@ These instructions are for compiling, unit testing and debugging the C++ based n
 
 - [Visual C++ Redistributable Packages for Visual Studio 2013](https://www.microsoft.com/en-us/download/details.aspx?id=40784) download **vcredist_x64.exe** for node.js x64 or **vcredist_x86.exe** for node.js x86.
 
-- Node.js version 6.x, 4.x or 0.12.x.
+- Node.js version 7.x, 6.x, 4.x or 0.12.x.
 
 - Install all the required tools and configurations using Microsoft's windows-build-tools using `npm install --global --production windows-build-tools` from an elevated PowerShell or CMD.exe (run as Administrator).
 
