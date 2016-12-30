@@ -11,7 +11,7 @@ Python v2.7.3 is recommended. It was also tested on python 2.6. It doesn't work 
 
 	sudo apt-get install python2.7
 
-Node.js version 5.x, 4.x or 0.12.x.
+Node.js version 7.x, 6.x, 5.x, 4.x or 0.12.x.
 
 
 ### Build
