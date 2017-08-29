@@ -6,7 +6,7 @@ These instructions are for compiling, unit testing and debugging the C++ based n
 
 - [Visual C++ Redistributable Packages for Visual Studio 2015](https://www.microsoft.com/en-us/download/details.aspx?id=48145) download **vcredist_x64.exe** for node.js x64 or **vcredist_x86.exe** for node.js x86.
 
-- Node.js version 7.x, 6.x, 4.x or 0.12.x.
+- Node.js version 8.x, 6.x, 4.x. 
 
 - Install all the required tools and configurations using Microsoft's windows-build-tools using `npm install --global --production windows-build-tools` from an elevated PowerShell or CMD.exe (run as Administrator).
 
@@ -42,6 +42,10 @@ Then select action_after_build - properties - Debugging and set:
 - Command: c:\code\node-0.12.7\build\Debug\node.exe
 - Command Arguments: script.js
 - Working Directory: path_to_script_folder
+
+### Building debug mode
+
+npm install --build-from-source --debug --msvs_version=2015
 
 ### Linear algebra:
 
